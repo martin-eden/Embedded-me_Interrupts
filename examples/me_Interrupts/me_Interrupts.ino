@@ -2,7 +2,7 @@
 
 /*
   Author: Martin Eden
-  Last mod.: 2025-09-24
+  Last mod.: 2025-10-10
 */
 
 #include <me_Interrupts.h>
@@ -12,7 +12,7 @@ void TestHandler_I() {}
 
 void RunTest()
 {
-  me_Interrupts::On_Counter2_ReachedMarkA = TestHandler_I;
+  me_Interrupts::On_Counter3_ReachedMarkA = TestHandler_I;
 }
 
 void setup()
