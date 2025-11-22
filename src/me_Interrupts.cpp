@@ -2,17 +2,18 @@
 
 /*
   Author: Martin Eden
-  Last mod.: 2025-10-10
+  Last mod.: 2025-11-21
 */
 
 #include <me_Interrupts.h>
 
 using namespace me_Interrupts;
 
-void DoNothing() {}
+static void DoNothing() {}
 
 TInterruptHandler me_Interrupts::On_Counter3_ReachedMarkA = DoNothing;
 TInterruptHandler me_Interrupts::On_Counter2_CapturedEvent = DoNothing;
+TInterruptHandler me_Interrupts::On_Counter2_ReachedMarkA = DoNothing;
 
 // Counter 3 reached mark A
 void __vector_7()
@@ -26,6 +27,13 @@ void __vector_10()
   On_Counter2_CapturedEvent();
 }
 
+// Counter 2 reached mark A
+void __vector_11()
+{
+  On_Counter2_ReachedMarkA();
+}
+
 /*
   2025-09-23
+  2025-11-21
 */
