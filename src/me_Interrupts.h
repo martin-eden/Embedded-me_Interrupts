@@ -2,7 +2,7 @@
 
 /*
   Author: Martin Eden
-  Last mod.: 2025-11-21
+  Last mod.: 2025-11-29
 */
 
 /*
@@ -57,6 +57,7 @@ namespace me_Interrupts
   typedef void (*TInterruptHandler)();
 
   extern TInterruptHandler On_Counter3_ReachedMarkA;
+  extern TInterruptHandler On_Counter3_ReachedHardLimit;
   extern TInterruptHandler On_Counter2_CapturedEvent;
   extern TInterruptHandler On_Counter2_ReachedMarkA;
 }
@@ -89,11 +90,11 @@ namespace me_Interrupts
 // TIMER2_COMPA - Counter 3 reached mark A
 extern "C" void __vector_7() __attribute__((signal, used));
 
-// TIMER2_COMPB
+// TIMER2_COMPB - Counter 3 reached mark B
 // extern "C" void __vector_8() __attribute__((signal, used));
 
-// TIMER2_OVF
-// extern "C" void __vector_9() __attribute__((signal, used));
+// TIMER2_OVF - Counter 3 reached hard limit
+extern "C" void __vector_9() __attribute__((signal, used));
 
 // TIMER1_CAPT - Counter 2 captured event (on pin 8)
 extern "C" void __vector_10() __attribute__((signal, used));
@@ -146,4 +147,5 @@ extern "C" void __vector_11() __attribute__((signal, used));
 /*
   2025-09-23
   2025-11-21
+  2025-11-29
 */

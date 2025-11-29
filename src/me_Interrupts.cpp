@@ -2,7 +2,7 @@
 
 /*
   Author: Martin Eden
-  Last mod.: 2025-11-21
+  Last mod.: 2025-11-29
 */
 
 #include <me_Interrupts.h>
@@ -12,6 +12,7 @@ using namespace me_Interrupts;
 static void DoNothing() {}
 
 TInterruptHandler me_Interrupts::On_Counter3_ReachedMarkA = DoNothing;
+TInterruptHandler me_Interrupts::On_Counter3_ReachedHardLimit = DoNothing;
 TInterruptHandler me_Interrupts::On_Counter2_CapturedEvent = DoNothing;
 TInterruptHandler me_Interrupts::On_Counter2_ReachedMarkA = DoNothing;
 
@@ -19,6 +20,12 @@ TInterruptHandler me_Interrupts::On_Counter2_ReachedMarkA = DoNothing;
 void __vector_7()
 {
   On_Counter3_ReachedMarkA();
+}
+
+// Counter 3 reached hard limit
+void __vector_9()
+{
+  On_Counter3_ReachedHardLimit();
 }
 
 // Counter 2 captured event (on pin 8)
@@ -36,4 +43,5 @@ void __vector_11()
 /*
   2025-09-23
   2025-11-21
+  2025-11-29
 */
