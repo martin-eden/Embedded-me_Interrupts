@@ -28,14 +28,14 @@ using namespace me_Interrupts;
 // Status byte aka SREG
 struct TStatus
 {
-  TBool Interrupts: 1; // 7
-  TBool Bit: 1; // 6
-  TBool HalfCarry: 1; // 5
-  TBool Sign: 1; // 4
-  TBool Overflow: 1; // 3
-  TBool Negative: 1; // 2
-  TBool Zero: 1; // 1
   TBool Carry: 1; // 0
+  TBool Zero: 1; // 1
+  TBool Negative: 1; // 2
+  TBool Overflow: 1; // 3
+  TBool Sign: 1; // 4
+  TBool HalfCarry: 1; // 5
+  TBool Bit: 1; // 6
+  TBool Interrupts: 1; // 7
 };
 
 volatile TStatus * Status = (TStatus *) 95;
