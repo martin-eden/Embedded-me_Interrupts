@@ -41,18 +41,38 @@ struct TStatus
 volatile TStatus * Status = (TStatus *) 95;
 
 /*
-  Capture interrupts state and disable interrupts
+  Start of scope
+
+  Capture interrupts state and disable interrupts.
 */
 TInterruptsDisabler::TInterruptsDisabler()
 {
   OrigInterrupts = Status->Interrupts;
+  Disable();
+}
+
+/*
+  End of scope
+
+  Restore state.
+*/
+TInterruptsDisabler::~TInterruptsDisabler()
+{
+  Restore();
+}
+
+/*
+  Disable interrupts handling
+*/
+void TInterruptsDisabler::Disable()
+{
   Status->Interrupts = false;
 }
 
 /*
-  Restore state
+  Restore interrupts flag
 */
-TInterruptsDisabler::~TInterruptsDisabler()
+void TInterruptsDisabler::Restore()
 {
   Status->Interrupts = OrigInterrupts;
 }

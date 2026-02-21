@@ -70,6 +70,10 @@ namespace me_Interrupts
       TInterruptsDisabler();
       ~TInterruptsDisabler();
 
+      // Additional explicit methods for tricky use cases
+      void Disable();
+      void Restore();
+
     private:
       TBool OrigInterrupts;
   };
