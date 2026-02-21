@@ -1,8 +1,8 @@
-// Used interrupt handlers
+// Hardware interrupts management
 
 /*
   Author: Martin Eden
-  Last mod.: 2025-11-29
+  Last mod.: 2026-02-21
 */
 
 /*
@@ -51,6 +51,8 @@
 
 #pragma once
 
+#include <me_BaseTypes.h>
+
 namespace me_Interrupts
 {
   // Interrupt handler function pointer
@@ -60,6 +62,17 @@ namespace me_Interrupts
   extern TInterruptHandler On_Counter3_ReachedHardLimit;
   extern TInterruptHandler On_Counter2_CapturedEvent;
   extern TInterruptHandler On_Counter2_ReachedMarkA;
+
+  // Fancy class to disable interrupts under it's scope
+  class TInterruptsDisabler
+  {
+    public:
+      TInterruptsDisabler();
+      ~TInterruptsDisabler();
+
+    private:
+      TBool OrigInterrupts;
+  };
 }
 
 /*
@@ -145,7 +158,6 @@ extern "C" void __vector_11() __attribute__((signal, used));
 // extern "C" void __vector_25() __attribute__((signal, used));
 
 /*
-  2025-09-23
-  2025-11-21
-  2025-11-29
+  2025 # # #
+  2026-02-21
 */

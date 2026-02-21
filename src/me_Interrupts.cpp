@@ -1,8 +1,8 @@
-// Bindings for used interrupt handlers
+// Variable hardware interrupt handlers
 
 /*
   Author: Martin Eden
-  Last mod.: 2025-11-29
+  Last mod.: 2026-02-21
 */
 
 #include <me_Interrupts.h>
