@@ -1,0 +1,17 @@
+(
+  Interrupts Disabler class
+
+  Today I've wrote this idea in code. I like this composition
+  hack more than "atomic" macro that Germans are forcing.
+  How do they call it, __atomic? ___ATOMIC___, ::_________ATOMIC?
+
+  Also I like that three-line implementation using bit fields.
+
+  AVR GCC sucks hard at code generation for this but at least it's
+  clear and correct: we're not overwriting whole flags set at restore.
+
+  CLI asm instruction is actually just sort of macro for clearing
+  bit 7 at byte 95. For me as for guy with mathematical education
+  such redundancy feels disgusting.
+
+) 2026-02-21
