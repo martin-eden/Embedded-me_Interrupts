@@ -2,7 +2,7 @@
 
 /*
   Author: Martin Eden
-  Last mod.: 2026-02-21
+  Last mod.: 2026-04-02
 */
 
 #include <me_Interrupts.h>
@@ -28,14 +28,8 @@ using namespace me_Interrupts;
 // Status byte aka SREG
 struct TStatus
 {
-  TBool Carry: 1; // 0
-  TBool Zero: 1; // 1
-  TBool Negative: 1; // 2
-  TBool Overflow: 1; // 3
-  TBool Sign: 1; // 4
-  TBool HalfCarry: 1; // 5
-  TBool Bit: 1; // 6
-  TBool Interrupts: 1; // 7
+  TUint_1: 7;
+  TBool Interrupts: 1; // 8
 };
 
 volatile TStatus * Status = (TStatus *) 95;
